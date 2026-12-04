@@ -22,7 +22,7 @@ import di_ui
 import dockit_icons as icons
 import dockit_motion as motion
 
-APP_VERSION = "1.29"
+APP_VERSION = "1.30"
 APP_TITLE = f"Dockit V{APP_VERSION}"
 APP_ID = f"Dockit.App.{APP_VERSION}"
 def asset_path(name):
@@ -685,7 +685,7 @@ def preview_worker(requests, report):
 # ------------------------------------------------------------------- Tampilan
 NAV_ICONS = {
     "Dasbor": "layout-dashboard", "Kalender ETD": "calendar-days", "Master DI": "ship", "Master PO": "ship", "Goods Description": "file-text",
-    "CBM & Berat": "boxes", "Harga": "hand-coins", "Buat Excel": "file-plus", "PDF": "file-down",
+    "CBM & Berat": "boxes", "Harga": "hand-coins", "Buat Excel": "file-plus", "Formulir Muat": "clipboard-list", "PDF": "file-down",
 }
 
 

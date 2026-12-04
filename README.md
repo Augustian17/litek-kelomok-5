@@ -114,7 +114,7 @@ litek-kelomok-5/
 │   └── design-thinking-canvas.png   # Hasil Design Thinking Canvas
 ├── packaging/BACA-DULU.txt          # Panduan di dalam ZIP Dockit.exe
 ├── .github/workflows/               # Build Dockit.exe otomatis (GitHub Actions)
-└── app/                             # Source code Dockit V1.29
+└── app/                             # Source code Dockit V1.30
     ├── dockit.pyw                   # Aplikasi utama (convert Excel → PDF)
     ├── di_ui.py                     # Halaman data DI & pembuat Excel
     ├── di_data.py                   # Baca/simpan file sumber, pengecekan data
@@ -176,6 +176,7 @@ Kebutuhan: Windows 10/11 64-bit dan Microsoft Excel. File `.exe` dibangun otomat
 - [x] Design Thinking Canvas
 - [x] Prototype Dockit V1.28 (generate CI/PL, export PDF, validasi data, kalender ETD)
 - [x] Dockit V1.29 bisa di-download sebagai `.exe` untuk semua PC Windows
+- [x] Dockit V1.30: Formulir Muat (5 formulir keamanan muat kontainer, export Excel)
 - [x] Wireframe / mockup antarmuka Dockit Web
 - [x] Dockit Web 1.0 di GitHub Pages (mode demo)
 - [ ] Login sungguhan (Firebase / Supabase)

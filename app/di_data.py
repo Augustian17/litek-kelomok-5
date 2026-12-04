@@ -199,18 +199,30 @@ def is_blank(value):
     return value in (None, "", 0) or (isinstance(value, str) and (not value.strip() or value.startswith("#")))
 
 
-def check_description(sku, name):
-    """None berarti cocok. Selain itu berisi keterangan typo inch atau type."""
-    sku = str(sku or "").strip()
-    parts = sku.split("-")
-    if len(parts) < 3 or sku.upper().endswith("-ID"):
+SIZE_CODE = re.compile(r"[A-Za-z]{1,4}")
+
+
+def sku_size(sku):
+    """Inch dan type dari SKU, misal A-2503M02822-10-T menjadi ("10", "T").
+    Akhiran varian seperti -US1 atau -V2 bukan type ukuran, jadi dilewati (bug V1.29: -US1 dianggap type)."""
+    parts = str(sku or "").strip().split("-")
+    if len(parts) < 3 or str(sku).strip().upper().endswith("-ID"):
         return None
     if parts[-2].isdigit():
-        inch, kind = parts[-2], parts[-1]
+        size = parts[-2], parts[-1]
     elif len(parts) > 3 and parts[-3].isdigit():
-        inch, kind = parts[-3], parts[-2]
+        size = parts[-3], parts[-2]
     else:
         return None
+    return size if SIZE_CODE.fullmatch(size[1]) else None
+
+
+def check_description(sku, name):
+    """None berarti cocok. Selain itu berisi keterangan typo inch atau type."""
+    size = sku_size(sku)
+    if not size:
+        return None
+    inch, kind = size
     text = str(name or "").upper().replace("\xa0", " ").replace("INCHES", "INCH")
     for mark in "()（）":
         text = text.replace(mark, " ")
@@ -220,18 +232,6 @@ def check_description(sku, name):
         return f"Inch tidak cocok, SKU {inch} inch"
     if f" {kind.upper()} " not in f" {text[text.find(token) + len(token):]} ":
         return f"Type tidak cocok, SKU {kind}"
-    return None
-
-
-def sku_size(sku):
-    """Inch dan type dari SKU, misal A-2503M02822-10-T menjadi ("10", "T")."""
-    parts = str(sku or "").strip().split("-")
-    if len(parts) < 3 or str(sku).strip().upper().endswith("-ID"):
-        return None
-    if parts[-2].isdigit():
-        return parts[-2], parts[-1]
-    if len(parts) > 3 and parts[-3].isdigit():
-        return parts[-3], parts[-2]
     return None
 
 
@@ -303,9 +303,10 @@ def read_weight_file(path):
                 entry = best.get(sku)
                 if entry is None or order > entry["order"]:
                     day = stamp.date() if hasattr(stamp, "date") and callable(stamp.date) else None
-                    best[sku] = entry = {"order": order, "nw": nw, "gw": gw, "row": number, "sheet": sheet.title, "count": 0, "date": day}
+                    best[sku] = entry = {"order": order, "nw": nw, "gw": gw, "row": number, "sheet": sheet.title, "count": 0, "date": day, "gws": []}
                 if order == entry["order"]:
                     entry["count"] += 1
+                    entry["gws"].append(gw)  # semua GW timbangan terbaru, dipakai Formulir Muat (Aktual 1-3)
                     if (nw, gw) < (entry["nw"], entry["gw"]):
                         entry.update(nw=nw, gw=gw, row=number)
             break  # hanya sheet pertama yang punya kolom SKU, NW, dan GW

@@ -25,14 +25,16 @@ PAGE_WEIGHT = "CBM & Berat"
 PAGE_PRICE = "Harga"
 PAGE_BUILD = "Buat Excel"
 PAGE_PDF = "PDF"
-PAGES = [PAGE_DASHBOARD, PAGE_CALENDAR, PAGE_MASTER, PAGE_GOODS, PAGE_WEIGHT, PAGE_PRICE, PAGE_BUILD, PAGE_PDF]
-PO_LABELS = [PAGE_DASHBOARD, PAGE_CALENDAR, PAGE_MASTER_PO, PAGE_GOODS, PAGE_WEIGHT, PAGE_PRICE, PAGE_BUILD, PAGE_PDF]
+PAGE_FORM = "Formulir Muat"
+PAGE_FORM_PO = "Formulir Muat PO"
+PAGES = [PAGE_DASHBOARD, PAGE_CALENDAR, PAGE_MASTER, PAGE_GOODS, PAGE_WEIGHT, PAGE_PRICE, PAGE_BUILD, PAGE_FORM, PAGE_PDF]
+PO_LABELS = [PAGE_DASHBOARD, PAGE_CALENDAR, PAGE_MASTER_PO, PAGE_GOODS, PAGE_WEIGHT, PAGE_PRICE, PAGE_BUILD, PAGE_FORM, PAGE_PDF]
 
 
 def page_key(tab, label):
     """Tab PO memakai halaman Buat Excel sendiri walaupun labelnya sama."""
     if tab == "PO":
-        return {PAGE_BUILD: PAGE_BUILD_PO, PAGE_DASHBOARD: PAGE_DASHBOARD_PO, PAGE_CALENDAR: PAGE_CALENDAR_PO}.get(label, label)
+        return {PAGE_BUILD: PAGE_BUILD_PO, PAGE_DASHBOARD: PAGE_DASHBOARD_PO, PAGE_CALENDAR: PAGE_CALENDAR_PO, PAGE_FORM: PAGE_FORM_PO}.get(label, label)
     return label
 FILTER_ALL = "Semua"
 FILTER_FLAG = "Perlu diperbaiki"
@@ -3021,6 +3023,9 @@ class DataManager:
                                           data.PRICE_COLUMNS, "prices", lambda r: self.store.price_flag(r), ["G", "H", "D", "E", "F"])
         self.pages[PAGE_BUILD] = BuildPage(parent, self)
         self.pages[PAGE_BUILD_PO] = BuildPage(parent, self, data.PROFILES["PO"])
+        from form_page import FormPage
+        self.pages[PAGE_FORM] = FormPage(parent, self, data.PROFILES["DI"])
+        self.pages[PAGE_FORM_PO] = FormPage(parent, self, data.PROFILES["PO"])
         del store
 
     def notify(self, title, subtitle="", kind="ok", action=None, action_text=""):
